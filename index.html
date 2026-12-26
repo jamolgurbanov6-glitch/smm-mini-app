@@ -3,200 +3,384 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b18">
-<title>3D SMM MARKET</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10091e">
+<title>3D MARKET | Premium SMM</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
+:root {
+ --bg:#10091e;--panel:#211432;--gold:#f5cb70;
+ --purple:#a66be7;--muted:#b9a9cc;
+}
 *{box-sizing:border-box}
 body{
- margin:0;background:#090b18;color:#fff;
- font-family:Arial,sans-serif;padding:18px 15px 95px;
+ margin:0;background:radial-gradient(ellipse at top,#42245b,#10091e 65%);
+ color:white;font-family:Arial,sans-serif;
+ padding:18px 15px 100px;
 }
 .app{max-width:520px;margin:auto}
-.header{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}
-.logo span{color:#9b76ff}
+header{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:23px;font-weight:900}
+.logo span{color:var(--gold)}
 .balance{
- background:linear-gradient(135deg,#27204c,#15172d);
- border:1px solid #51418c;border-radius:16px;padding:12px;
- font-size:12px;color:#c8baff
+ background:#302044;border:1px solid #8e693f;
+ border-radius:13px;padding:10px;color:var(--gold);
+ font-size:12px;
 }
 .hero{
- margin-top:22px;padding:24px 20px;border-radius:25px;
- background:radial-gradient(circle at 80% 20%,#6544bc,#20204b 45%,#11152b);
- box-shadow:0 15px 35px #6544bc33;
- position:relative;overflow:hidden
+ margin-top:25px;padding:25px 20px;border-radius:24px;
+ background:linear-gradient(130deg,#8149b8,#321b4c 65%,#b18a42);
+ box-shadow:0 12px 35px #0008;
 }
-.hero h1{font-size:28px;margin:0 0 10px;line-height:1.2}
-.hero p{color:#d2c8fa;font-size:13px;line-height:1.5}
-.orb{
- position:absolute;right:18px;bottom:18px;font-size:68px;
- filter:drop-shadow(0 12px 12px #0008)
+.hero h1{font-size:29px;margin:0 0 10px}
+.hero h1 span{color:#ffdc91}
+.hero p{font-size:13px;line-height:1.6;color:#eee0ff}
+.btn{
+ border:0;border-radius:12px;padding:13px 17px;
+ background:linear-gradient(110deg,#f9df9d,#c18c37);
+ color:#24142e;font-weight:bold;cursor:pointer;
 }
-.section-title{margin:26px 0 14px;font-size:18px;font-weight:800}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.section-title{font-size:19px;margin:26px 0 13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{
+ background:#291b3b;border:1px solid #49345e;
+ border-radius:14px;padding:13px 5px;text-align:center;
+}
+.stat b{display:block;color:var(--gold);font-size:18px}
+.stat small{font-size:10px;color:#c7b8d7}
+.search{
+ width:100%;padding:15px;border-radius:13px;
+ background:#211632;border:1px solid #57406d;
+ color:white;outline:none;font-size:14px;
+}
+.categories{
+ display:flex;gap:8px;overflow-x:auto;
+ padding:13px 0;
+}
 .cat{
- background:#171a30;border:1px solid #292e4c;
- border-radius:15px;padding:13px 3px;text-align:center;
- font-size:11px;color:#ddd;cursor:pointer
+ white-space:nowrap;padding:11px 14px;
+ background:#281b39;border:1px solid #513965;
+ border-radius:12px;color:white;
 }
-.cat b{display:block;font-size:25px;margin-bottom:7px}
-.cat.active{border-color:#a17aff;background:#292044}
-.services{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.service{
- background:linear-gradient(145deg,#202443,#111526);
- border:1px solid #30385c;border-radius:19px;padding:15px;
- box-shadow:0 9px 20px #0005
+.cat.active{
+ background:linear-gradient(120deg,#8d4ce0,#bc8a40);
+ border-color:var(--gold);
 }
-.service .emoji{font-size:31px}
-.service h3{font-size:14px;margin:10px 0 5px}
-.service p{font-size:11px;color:#9ca5c5;min-height:27px}
-.price{color:#b89bff;font-weight:bold;font-size:14px}
-.service button,.primary{
- width:100%;border:0;border-radius:12px;padding:12px;
- margin-top:12px;color:white;font-weight:bold;
- background:linear-gradient(100deg,#7849e9,#a34ce9);
- cursor:pointer
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{
+ background:linear-gradient(145deg,#302047,#191126);
+ border:1px solid #59406b;border-radius:18px;
+ padding:13px;min-width:0;
 }
-.bottom{
- position:fixed;bottom:0;left:0;right:0;
- background:#111426;border-top:1px solid #30334d;
- display:flex;justify-content:space-around;padding:13px 5px;
- z-index:5
+.picture{
+ height:83px;border-radius:13px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:40px;background:linear-gradient(135deg,#563179,#a06d42);
 }
-.bottom button{
- background:none;border:0;color:#b7bad0;font-size:11px;
- cursor:pointer
+.card h3{font-size:14px;margin:12px 0 6px}
+.card p{font-size:11px;color:var(--muted);line-height:1.5;min-height:32px}
+.price{font-size:12px;color:var(--gold);font-weight:bold}
+.card button{
+ width:100%;margin-top:12px;padding:11px;
+ border:0;border-radius:10px;
+ background:linear-gradient(110deg,#a66be7,#d0a14e);
+ color:#170d23;font-weight:bold;
 }
-.bottom span{display:block;font-size:20px;margin-bottom:4px}
+.cart{
+ background:#281a39;border:1px solid #70518a;
+ border-radius:18px;padding:15px;
+}
+.cart-row{
+ display:flex;justify-content:space-between;
+ gap:10px;align-items:center;padding:10px 0;
+ border-bottom:1px solid #49345e;font-size:12px;
+}
+.remove{background:none;border:0;color:#ff9d9d;font-size:17px}
+.cart-total{display:flex;justify-content:space-between;padding-top:13px}
 .modal{
- display:none;position:fixed;inset:0;background:#000b;
- z-index:10;align-items:center;justify-content:center;padding:20px
+ display:none;position:fixed;inset:0;background:#000c;
+ z-index:10;align-items:center;justify-content:center;padding:15px;
 }
 .modal-box{
- width:100%;max-width:420px;background:#191d35;
- border:1px solid #59458e;border-radius:22px;padding:22px
+ background:#281a39;border:1px solid var(--gold);
+ border-radius:20px;padding:20px;width:100%;max-width:400px;
+ max-height:90vh;overflow:auto;
 }
-.modal input,.modal select{
- width:100%;padding:14px;margin-top:12px;
- border-radius:12px;background:#0d1122;color:white;
- border:1px solid #454969;font-size:14px
+.modal-box input,.modal-box textarea{
+ width:100%;padding:13px;margin:7px 0;
+ border:1px solid #654b7c;background:#160e23;
+ border-radius:10px;color:white;
 }
-.close{float:right;background:none;border:0;color:white;font-size:23px}
-.note{font-size:11px;color:#aab0ca;line-height:1.5}
-#message{color:#c8adff;font-size:13px;margin-top:12px}
+.modal-box button{width:100%;margin-top:10px}
+.close{float:right;background:none;border:0;color:white;font-size:25px}
+#message{font-size:12px;color:var(--gold);line-height:1.5;white-space:pre-wrap}
+.nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#190f27f5;border-top:1px solid #604878;
+ display:flex;justify-content:space-around;padding:12px 3px;
+ z-index:5;
+}
+.nav button{background:none;border:0;color:#d3c4e2;font-size:10px}
+.nav span{display:block;font-size:21px;margin-bottom:4px}
+footer{text-align:center;color:#93819f;font-size:10px;margin-top:30px}
+@media(max-width:350px){
+ .grid{grid-template-columns:1fr}
+ .hero h1{font-size:25px}
+}
 </style>
 </head>
 <body>
 <div class="app">
- <header class="header">
-  <div class="logo">3D <span>SMM</span> MARKET</div>
-  <div class="balance">💎 BALANS<br><b id="balance">0 so'm</b></div>
- </header>
 
- <section class="hero">
-  <h1>RAQAMLI<br>MARKETING 🚀</h1>
-  <p>Ijtimoiy tarmoqlar uchun xizmatlar bir joyda. Oson, qulay va zamonaviy!</p>
-  <div class="orb">🌐</div>
- </section>
+<header>
+ <div class="logo">3D <span>MARKET</span> ✦</div>
+ <div class="balance">💎 PREMIUM<br><b>SMM MARKET</b></div>
+</header>
 
- <h2 class="section-title">Kategoriyalar</h2>
- <div class="categories">
-  <div class="cat active" data-cat="all"><b>🌐</b>Barchasi</div>
-  <div class="cat" data-cat="Instagram"><b>📸</b>Instagram</div>
-  <div class="cat" data-cat="Telegram"><b>✈️</b>Telegram</div>
-  <div class="cat" data-cat="TikTok"><b>🎵</b>TikTok</div>
+<section class="hero">
+ <h1>PREMIUM <span>SMM</span><br>MARKET ✨</h1>
+ <p>Instagram, Telegram, TikTok va YouTube uchun
+ professional marketing xizmatlari.</p>
+ <button class="btn" onclick="goServices()">Xizmatlarni ko‘rish →</button>
+</section>
+
+<h2 class="section-title">📊 Platforma imkoniyatlari</h2>
+<div class="stats">
+ <div class="stat"><b>24/7</b><small>Buyurtma so‘rovi</small></div>
+ <div class="stat"><b>4+</b><small>Xizmat kategoriyasi</small></div>
+ <div class="stat"><b>3D</b><small>Premium dizayn</small></div>
+</div>
+
+<h2 class="section-title" id="services">✦ Xizmatlar katalogi</h2>
+<input class="search" id="search" placeholder="🔎 Xizmat qidirish...">
+<div class="categories" id="categories">
+ <button class="cat active" data-cat="all">Barchasi</button>
+ <button class="cat" data-cat="Instagram">📸 Instagram</button>
+ <button class="cat" data-cat="Telegram">✈️ Telegram</button>
+ <button class="cat" data-cat="TikTok">🎵 TikTok</button>
+ <button class="cat" data-cat="YouTube">▶️ YouTube</button>
+</div>
+<div class="grid" id="grid"></div>
+
+<h2 class="section-title" id="cart">🛒 Savatcham</h2>
+<div class="cart">
+ <div id="cartItems">Savatcha hozircha bo‘sh.</div>
+ <div class="cart-total">
+  <b>Tanlangan xizmatlar:</b><b id="cartCount">0</b>
  </div>
+ <button class="btn" style="width:100%;margin-top:14px"
+ onclick="checkout()">Buyurtmani rasmiylashtirish →</button>
+</div>
 
- <h2 class="section-title">🔥 Mashhur xizmatlar</h2>
- <div class="services" id="services"></div>
+<h2 class="section-title">👑 Nega 3D MARKET?</h2>
+<div class="card">
+ <p>💜 Premium interfeys</p>
+ <p>✨ Qulay xizmatlar katalogi</p>
+ <p>📱 Mobil telefonlarga mos</p>
+ <p>🛡️ Buyurtma jarayonini keyinchalik serverga ulash mumkin</p>
+</div>
 
- <h2 class="section-title">🛡 Ishonchli buyurtma</h2>
- <p class="note">Buyurtmalar backendga ulanmagan demo versiyada ko‘rsatiladi. Haqiqiy xizmatlar, narxlar va to‘lovlar keyingi bosqichda ulanadi.</p>
+<footer>3D MARKET © 2026 • PREMIUM SMM PLATFORM</footer>
 </div>
 
 <div class="modal" id="modal">
  <div class="modal-box">
   <button class="close" onclick="closeModal()">×</button>
-  <h2 id="modalTitle">Buyurtma</h2>
-  <p class="note">Buyurtma ma'lumotlarini kiriting.</p>
-  <input id="link" placeholder="Profil yoki post havolasi">
-  <input id="quantity" type="number" placeholder="Miqdor" min="1">
-  <button class="primary" onclick="sendOrder()">Buyurtmani yuborish</button>
+  <h2>Buyurtma ma'lumotlari</h2>
+  <p style="font-size:12px;color:#c4b3d5">
+   Aloqa va buyurtma ma'lumotlarini kiriting.
+  </p>
+  <input id="customer" placeholder="Ismingiz">
+  <input id="phone" type="tel" placeholder="Telefon raqamingiz">
+  <textarea id="details" rows="3" placeholder="Qo‘shimcha ma'lumot"></textarea>
+  <button class="btn" onclick="submitOrder()">So‘rovni tayyorlash</button>
   <div id="message"></div>
  </div>
 </div>
 
-<nav class="bottom">
+<nav class="nav">
  <button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>Bosh sahifa</button>
- <button onclick="showInfo('Buyurtmalar tarixi keyingi bosqichda ulanadi.')"><span>📦</span>Buyurtmalar</button>
- <button onclick="showInfo('Balans va to‘lov tizimi keyingi bosqichda ulanadi.')"><span>💳</span>Balans</button>
- <button onclick="showInfo('Yordam uchun bot administratoriga murojaat qiling.')"><span>👤</span>Profil</button>
+ <button onclick="goServices()"><span>🛍️</span>Xizmatlar</button>
+ <button onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})"><span>🛒</span>Savatcha</button>
+ <button onclick="checkout()"><span>👤</span>Buyurtma</button>
 </nav>
 
 <script>
 const tg=window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();}
 
-const products=[
- {cat:"Instagram",icon:"📸",name:"Instagram xizmatlari",desc:"Profil va kontent xizmatlari",price:"Narx tez orada"},
- {cat:"Telegram",icon:"✈️",name:"Telegram xizmatlari",desc:"Kanal va kontent xizmatlari",price:"Narx tez orada"},
- {cat:"TikTok",icon:"🎵",name:"TikTok xizmatlari",desc:"Video va kontent xizmatlari",price:"Narx tez orada"},
- {cat:"Instagram",icon:"❤️",name:"Kontent targ‘iboti",desc:"Reklama va auditoriya rivoji",price:"Narx kelishiladi"},
- {cat:"Telegram",icon:"📢",name:"Kanal reklamasi",desc:"Reklama joylashtirish",price:"Narx kelishiladi"},
- {cat:"TikTok",icon:"🎬",name:"Video reklamasi",desc:"Video targ‘iboti",price:"Narx kelishiladi"}
+const services=[
+ {id:1,cat:"Instagram",icon:"📸",name:"Instagram reklama",desc:"Reklama kampaniyasini rejalashtirish"},
+ {id:2,cat:"Instagram",icon:"🎨",name:"Post dizayni",desc:"Professional ijtimoiy tarmoq dizayni"},
+ {id:3,cat:"Instagram",icon:"📅",name:"Kontent reja",desc:"Oylik kontent strategiyasi"},
+ {id:4,cat:"Telegram",icon:"✈️",name:"Telegram reklama",desc:"Kanal uchun reklama kampaniyasi"},
+ {id:5,cat:"Telegram",icon:"📝",name:"Kanal dizayni",desc:"Kanal ko‘rinishi va post shablonlari"},
+ {id:6,cat:"TikTok",icon:"🎵",name:"TikTok marketing",desc:"Video marketing strategiyasi"},
+ {id:7,cat:"TikTok",icon:"🎬",name:"Video montaj",desc:"Qisqa video kontent tayyorlash"},
+ {id:8,cat:"YouTube",icon:"▶️",name:"YouTube dizayn",desc:"Thumbnail va kanal grafikasi"},
+ {id:9,cat:"YouTube",icon:"🌟",name:"YouTube strategiya",desc:"Kanal kontent rejalashtirish"}
 ];
 
-let selected=null;
+let category="all";
+let cart=[];
 
-function render(category="all"){
- const list=document.getElementById("services");
- list.innerHTML="";
- products.filter(p=>category==="all"||p.cat===category).forEach(p=>{
+const grid=document.getElementById("grid");
+const search=document.getElementById("search");
+
+function render(){
+ const q=search.value.toLowerCase();
+ grid.replaceChildren();
+
+ const filtered=services.filter(s=>
+  (category==="all"||s.cat===category)&&
+  (s.name+" "+s.desc).toLowerCase().includes(q)
+ );
+
+ filtered.forEach(s=>{
   const card=document.createElement("div");
-  card.className="service";
-  card.innerHTML=`<div class="emoji">${p.icon}</div>
-  <h3>${p.name}</h3><p>${p.desc}</p>
-  <div class="price">${p.price}</div>
-  <button>Tanlash →</button>`;
-  card.querySelector("button").onclick=()=>openOrder(p);
-  list.appendChild(card);
+  card.className="card";
+
+  const picture=document.createElement("div");
+  picture.className="picture";
+  picture.textContent=s.icon;
+
+  const name=document.createElement("h3");
+  name.textContent=s.name;
+
+  const desc=document.createElement("p");
+  desc.textContent=s.desc;
+
+  const price=document.createElement("div");
+  price.className="price";
+  price.textContent="Narx kelishiladi";
+
+  const btn=document.createElement("button");
+  btn.textContent=cart.some(x=>x.id===s.id)?"✓ Tanlangan":"Savatchaga qo‘shish";
+  btn.onclick=()=>addToCart(s);
+
+  card.append(picture,name,desc,price,btn);
+  grid.appendChild(card);
+ });
+
+ if(!filtered.length){
+  grid.textContent="Xizmat topilmadi.";
+ }
+}
+
+function addToCart(s){
+ if(!cart.some(x=>x.id===s.id)){
+  cart.push(s);
+ }
+ render();
+ renderCart();
+}
+
+function removeItem(id){
+ cart=cart.filter(x=>x.id!==id);
+ render();
+ renderCart();
+}
+
+function renderCart(){
+ const area=document.getElementById("cartItems");
+ area.replaceChildren();
+
+ document.getElementById("cartCount").textContent=cart.length;
+
+ if(!cart.length){
+  area.textContent="Savatcha hozircha bo‘sh.";
+  return;
+ }
+
+ cart.forEach(s=>{
+  const row=document.createElement("div");
+  row.className="cart-row";
+
+  const label=document.createElement("span");
+  label.textContent=s.icon+" "+s.name;
+
+  const remove=document.createElement("button");
+  remove.className="remove";
+  remove.textContent="×";
+  remove.onclick=()=>removeItem(s.id);
+
+  row.append(label,remove);
+  area.appendChild(row);
  });
 }
-document.querySelectorAll(".cat").forEach(el=>{
- el.onclick=()=>{
-  document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
-  el.classList.add("active");render(el.dataset.cat);
- };
-});
 
-function openOrder(p){
- selected=p;
- document.getElementById("modalTitle").textContent=p.name;
+function goServices(){
+ document.getElementById("services").scrollIntoView({behavior:"smooth"});
+}
+
+function checkout(){
+ if(!cart.length){
+  alert("Avval savatchaga xizmat qo‘shing.");
+  return;
+ }
  document.getElementById("modal").style.display="flex";
  document.getElementById("message").textContent="";
 }
-function closeModal(){document.getElementById("modal").style.display="none";}
-function sendOrder(){
- const link=document.getElementById("link").value.trim();
- const qty=document.getElementById("quantity").value;
- if(!link||!qty||Number(qty)<1){
-  document.getElementById("message").textContent="Havola va miqdorni to‘g‘ri kiriting.";
+
+function closeModal(){
+ document.getElementById("modal").style.display="none";
+}
+
+function submitOrder(){
+ const name=document.getElementById("customer").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const details=document.getElementById("details").value.trim();
+
+ if(!name||!phone){
+  document.getElementById("message").textContent=
+   "Ism va telefon raqamingizni kiriting.";
   return;
  }
+
  const order={
-  service:selected.name,
-  category:selected.cat,
-  link:link,
-  quantity:Number(qty)
+  name,phone,details,
+  services:cart.map(s=>s.name),
+  date:new Date().toISOString()
  };
- document.getElementById("message").textContent=
- "Demo: buyurtma ma'lumotlari tayyor. Serverga yuborish hali ulanmagan.";
- console.log(order);
+
+ const orderText=
+  "3D MARKET BUYURTMA SO‘ROVI\n"+
+  "Ism: "+name+"\n"+
+  "Telefon: "+phone+"\n"+
+  "Xizmatlar: "+order.services.join(", ")+
+  "\nIzoh: "+details;
+
+ try{
+  const old=JSON.parse(localStorage.getItem("3dmarket_drafts")||"[]");
+  old.push(order);
+  localStorage.setItem("3dmarket_drafts",JSON.stringify(old));
+ }catch(e){}
+
+ if(tg&&tg.initData){
+  tg.sendData(JSON.stringify(order));
+  document.getElementById("message").textContent=
+   "So‘rov Telegram ilovasiga yuborildi. Bot serveri uni qabul qilishi kerak.";
+ }else{
+  document.getElementById("message").textContent=
+   "Demo so‘rov tayyorlandi. Hozircha serverga yuborilmadi.\n\n"+
+   orderText;
+ }
+
 }
-function showInfo(text){alert(text);}
+
+search.addEventListener("input",render);
+
+document.querySelectorAll(".cat").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
+  btn.classList.add("active");
+  category=btn.dataset.cat;
+  render();
+ });
+});
+
 render();
+renderCart();
 </script>
 </body>
 </html>
